@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tailored Together — Men & Women Fashion</title>
+  <link rel="icon" href="https://res.cloudinary.com/det5cjrev/image/upload/v1756989778/cffcddf7-fb5c-4928-8f41-7b5fd0595c38_rckr9g.png">
+    <!-- Bootstrap & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link href="index.css" rel="stylesheet">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --tt-dark: #0f0f0f;
+      --tt-mid: #1b1b1b;
+      --tt-accent: #e6b17e;   /* warm sand */
+      --tt-accent-2: #b7845e; /* copper */
+    }
+    body{
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      color: #161616;
+    }
+    .brand-serif{ font-family: "Playfair Display", serif; }
+
+    /* Navbar */
+    .navbar{
+      backdrop-filter: blur(6px);
+    }
+    .navbar .nav-link{
+      font-weight: 600;
+    }
+    .btn-accent{
+      background: var(--tt-accent);
+      color:#111;
+      border:none;
+    }
+    .btn-accent:hover{ background: var(--tt-accent-2); color:#111; }
+
+    /* Hero */
+    .hero{
+      min-height: 85vh;
+      background: linear-gradient( to bottom, rgba(15,15,15,.65), rgba(15,15,15,.65) ),
+                  url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;
+      color:#fff;
+      display:flex;
+      align-items:center;
+    }
+    .hero .lead{ color:#e9e9e9; }
+
+    /* Section headings */
+    .section-title{
+      letter-spacing: .5px;
+    }
+    .section-kicker{
+      text-transform: uppercase;
+      letter-spacing: .2rem;
+      color: var(--tt-accent-2);
+      font-weight: 700;
+      font-size: .8rem;
+    }
+
+    /* Category tiles */
+    .cat-tile{
+      position: relative;
+      overflow: hidden;
+      border-radius: 1rem;
+    }
+    .cat-tile img{ transition: transform .6s ease; }
+    .cat-tile:hover img{ transform: scale(1.06); }
+    .cat-tile .overlay{
+      position:absolute; inset:0;
+      background: linear-gradient(to top, rgba(0,0,0,.55), rgba(0,0,0,.15));
+      display:flex; align-items:end; padding:1.25rem;
+      color:#fff;
+    }
+
+    /* Product cards */
+    .product-card{
+      border:1px solid #eee;
+      border-radius: 1rem;
+      overflow: hidden;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .product-card:hover{
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(0,0,0,.08);
+    }
+    .price{ color: var(--tt-accent-2); font-weight:700; }
+
+    /* Lookbook */
+    .lookbook{
+      background: #faf8f6;
+      border-radius: 1.25rem;
+    }
+    .look-img{
+      border-radius: 1rem;
+      object-fit: cover;
+      width:100%; height:100%;
+    }
+
+    /* Tailoring band */
+    .tailor{
+      background: linear-gradient( to right, var(--tt-mid), var(--tt-dark) );
+      color:#fff;
+      border-radius: 1.25rem;
+    }
+
+    /* Testimonials */
+    .quote{
+      background:#fff;
+      border:1px solid #eee;
+      border-radius: 1rem;
+      padding:1.25rem;
+      height:100%;
+    }
+
+    /* Newsletter */
+    .newsletter{
+      background:#111;
+      color:#fff;
+      border-radius: 1.25rem;
+    }
+    .newsletter .form-control{
+      background:#1d1d1d; border-color:#2b2b2b; color:#fff;
+    }
+    .newsletter .form-control::placeholder{ color:#bbb; font-weight:600; }
+
+    /* Footer */
+    footer{
+      background:#0b0b0b; color:#d6d6d6;
+    }
+    footer a{ color:#d6d6d6; text-decoration:none; }
+    footer a:hover{ color: var(--tt-accent); }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg bg-white/75 sticky-top border-bottom">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <span class="brand-serif fw-bold fs-4">Tailored Together</span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div id="nav" class="collapse navbar-collapse">
+        <ul class="navbar-nav ms-auto me-3 gap-2">
+          <li class="nav-item"><a class="nav-link" href="#collections">Collections</a></li>
+          <li class="nav-item"><a class="nav-link" href="#featured">Featured</a></li>
+          <li class="nav-item"><a class="nav-link" href="#lookbook">Lookbook</a></li>
+          <li class="nav-item"><a class="nav-link" href="#tailoring">Bespoke</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+        <a href="#shop" class="btn btn-accent rounded-pill px-4 fw-semibold">Shop Now</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="container py-5">
+      <div class="row">
+        <div class="col-lg-7">
+          <p class="section-kicker mb-2">New Season</p>
+          <h1 class="brand-serif display-4 fw-bold">Elevated Men’s & Women’s Fashion, Tailored Together</h1>
+          <p class="lead mt-3">From bespoke suits to effortless dresses—crafted silhouettes, premium fabrics, and a fit that belongs to you.</p>
+          <div class="mt-4 d-flex flex-wrap gap-2">
+            <a href="#collections" class="btn btn-accent btn-lg px-4">Explore Collections</a>
+            <a href="#tailoring" class="btn btn-outline-light btn-lg px-4 border-2">Book a Fitting</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- COLLECTIONS -->
+  <section id="collections" class="py-5">
+    <div class="container">
+      <div class="text-center mb-4">
+        <p class="section-kicker mb-2">Shop by Edit</p>
+        <h2 class="brand-serif section-title fw-bold">Curated Collections</h2>
+      </div>
+
+      <div class="row g-4 d-flex">
+  <div class="col-md-4">
+    <a href="#featured" class="cat-tile d-block">
+      <img src="https://res.cloudinary.com/det5cjrev/image/upload/v1756989584/download_6_lpafqy.jpg" class="w-100 adjust" alt="Mens tailoring">
+      <div class="overlay"><h4 class="brand-serif mb-0">Men — Sharp Tailoring</h4></div>
+    </a>
+  </div>
+
+  <div class="col-md-4">
+    <a href="#featured" class="cat-tile d-block">
+      <img src="https://res.cloudinary.com/det5cjrev/image/upload/v1756990547/images_ipqjcw.jpg" class="w-100" alt="Men Suits">
+      <div class="overlay"><h4 class="brand-serif mb-0">Men — Suits</h4></div>
+    </a>
+  </div>
+
+  <div class="col-md-4">
+    <a href="#featured" class="cat-tile d-block">
+      <img src="https://images.unsplash.com/photo-1542060748-10c28b62716f?q=80&w=1200&auto=format&fit=crop" class="w-100 adjust" alt="Women dresses">
+      <div class="overlay"><h4 class="brand-serif mb-0">Women — Modern Dresses</h4></div>
+    </a>
+  </div>
+
+  <div class="col-md-4">
+    <a href="#tailoring" class="cat-tile d-block d-md-none">
+      <img src="https://images.unsplash.com/photo-1516826957135-700dedea698c?q=80&w=1200&auto=format&fit=crop" class="w-100 fim" alt="Bespoke">
+      <div class="overlay"><h4 class="brand-serif mb-0">Bespoke — Made For You</h4></div>
+    </a>
+  </div>
+</div>
+
+  </section>
+
+  <!-- FEATURED -->
+  <section id="featured" class="py-5">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-end mb-3">
+        <div>
+          <p class="section-kicker mb-1">This Week</p>
+          <h3 class="brand-serif fw-bold">Featured Pieces</h3>
+        </div>
+        <a href="#shop" class="btn btn-outline-dark rounded-pill px-3">View All</a>
+      </div>
+
+      <div class="row g-4">
+        <!-- Product -->
+        <div class="col-6 col-md-3">
+          <div class="product-card">
+            <img src="https://res.cloudinary.com/det5cjrev/image/upload/v1756990547/images_1_eckfkr.jpg" class="w-100 fimm" alt="Navy suit">
+            <div class="p-3">
+              <h6 class="mb-1">Men’s Navy Wool Suit</h6>
+              <p class="text-muted small mb-2">Slim Fit • 100% Wool</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="price">$420</span>
+                <button class="btn btn-sm btn-accent rounded-pill px-3">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <div class="product-card">
+            <img src="https://res.cloudinary.com/det5cjrev/image/upload/v1756990547/images_3_ocppib.jpg" class="w-100" alt="Silk dress">
+            <div class="p-3">
+              <h6 class="mb-1">Women’s Silk Midi Dress</h6>
+              <p class="text-muted small mb-2">Sand • Bias Cut</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="price">$260</span>
+                <button class="btn btn-sm btn-accent rounded-pill px-3">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <div class="product-card">
+            <img src="https://res.cloudinary.com/det5cjrev/image/upload/v1756993066/download_i4elmo.jpg" class="w-100 new" alt="Loafers">
+            <div class="p-3">
+              <h6 class="mb-1">Handmade Leather Loafers</h6>
+              <p class="text-muted small mb-2">Cognac • Goodyear Welt</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="price">$180</span>
+                <button class="btn btn-sm btn-accent rounded-pill px-3">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <div class="product-card">
+            <img src="https://res.cloudinary.com/det5cjrev/image/upload/v1756993170/download_1_afv3yr.jpg" class="w-100 new" alt="Trench">
+            <div class="p-3">
+              <h6 class="mb-1">Double-Breasted Trench</h6>
+              <p class="text-muted small mb-2">Classic • Water-Resistant</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="price">$240</span>
+                <button class="btn btn-sm btn-accent rounded-pill px-3">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>  
+    </div>
+  </section>
+
+  <!-- LOOKBOOK -->
+  <section id="lookbook" class="py-5">
+    <div class="container">
+      <div class="lookbook p-4 p-lg-5">
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-6">
+            <h3 class="brand-serif fw-bold mb-3">Lookbook: City to Soirée</h3>
+            <p class="mb-4">Discover outfits that shift from boardroom polish to evening elegance. Layer textures, play with neutrals, and balance sharp tailoring with fluid lines.</p>
+            <ul class="list-unstyled mb-4">
+              <li class="mb-2"><i class="fa-solid fa-check me-2 text-success"></i> Versatile capsule pieces</li>
+              <li class="mb-2"><i class="fa-solid fa-check me-2 text-success"></i> Premium natural fabrics</li>
+              <li class="mb-2"><i class="fa-solid fa-check me-2 text-success"></i> Sizes and fits for every body</li>
+            </ul>
+            <a href="#featured" class="btn btn-accent rounded-pill px-4">Shop the Edit</a>
+          </div>
+          <div class="col-lg-6">
+            <div class="row g-3">
+              <div class="col-12">
+                <img class="look-img" style="height: 240px" src="https://images.unsplash.com/photo-1516826957135-700dedea698c?q=80&w=1600&auto=format&fit=crop" alt="Runway lineup">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>  
+    </div>
+  </section>
+
+  <!-- BESPOKE TAILORING -->
+  <section id="tailoring" class="py-5">
+    <div class="container">
+      <div class="tailor p-4 p-lg-5">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-7">
+            <h3 class="brand-serif fw-bold mb-2">Bespoke Tailoring</h3>
+            <p class="mb-3">Made-to-measure suits, dresses, and separates. Choose fabric, lining, lapel, length—down to the final stitch.</p>
+            <div class="d-flex flex-wrap gap-3">
+              <span class="badge text-bg-light text-dark">Complimentary Fittings</span>
+              <span class="badge text-bg-light text-dark">2–3 Week Turnaround</span>
+              <span class="badge text-bg-light text-dark">Alterations Included</span>
+            </div>
+          </div>
+          <div class="col-lg-5 text-lg-end">
+            <a href="#contact" class="btn btn-accent btn-lg rounded-pill px-4">Book Your Appointment</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="py-5">
+    <div class="container">
+      <div class="text-center mb-4">
+        <p class="section-kicker mb-1">Loved by Customers</p>
+        <h3 class="brand-serif fw-bold">What People Say</h3>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="quote">
+            <p class="mb-3">“The fit is impeccable. My suit feels like it was designed around me—which it was!”</p>
+            <div class="d-flex align-items-center gap-3">
+              <img src="https://i.pravatar.cc/72?img=14" alt="avatar" class="rounded-circle" width="48" height="48">
+              <div><strong>Daniel K.</strong><div class="text-muted small">Banking</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="quote">
+            <p class="mb-3">“Their dresses move beautifully and the fabric quality is next-level. I’m obsessed.”</p>
+            <div class="d-flex align-items-center gap-3">
+              <img src="https://i.pravatar.cc/72?img=32" alt="avatar" class="rounded-circle" width="48" height="48">
+              <div><strong>María S.</strong><div class="text-muted small">Creative Director</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="quote">
+            <p class="mb-3">“From casual to formal, the styling advice helped me build a capsule wardrobe that just works.”</p>
+            <div class="d-flex align-items-center gap-3">
+              <img src="https://i.pravatar.cc/72?img=5" alt="avatar" class="rounded-circle" width="48" height="48">
+              <div><strong>Rhea T.</strong><div class="text-muted small">Consultant</div></div>
+            </div>
+          </div>
+        </div>
+      </div>  
+    </div>
+  </section>
+
+  <!-- NEWSLETTER / CONTACT -->
+  <section id="contact" class="pb-5">
+    <div class="container">
+      <div class="newsletter p-4 p-lg-5">
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-6">
+            <h3 class="brand-serif fw-bold mb-2">Stay in the Fold</h3>
+            <p class="mb-3">New drops, private sales, and tailoring tips—straight to your inbox.</p>
+            <form action="https://formspree.io/f/xrbaokaq" method="POST" class="row g-2">
+              <div class="col-md-8">
+                <input type="email" class="form-control form-control-lg rounded-pill" name="email" placeholder="Your email address" required>
+              </div>
+              <div class="col-md-4 d-grid">
+                <button class="btn btn-accent btn-lg rounded-pill fw-semibold" type="submit">Subscribe</button>
+              </div>
+            </form>
+          </div>
+          <div class="col-lg-6">
+            <div class="row g-3">
+              <div class="col-6">
+                <div class="p-3 rounded-4 bg-dark h-100">
+                  <div class="text-uppercase small text-muted">ECRTS</div>
+                  <div class="fw-semibold">Macauley St, Umuahia</div>
+                  <div class="small text-muted">Mon–Sat, 10–7</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="p-3 rounded-4 bg-dark h-100">
+                  <div class="text-uppercase small text-muted">Contact</div>
+                  <div class="fw-semibold">(+234) 9034366987</div>
+                  <div class="small text-muted">benigwe61#gmail.com</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>  
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="pt-5 pb-4">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="brand-serif h4">Tailored Together</div>
+          <p class="text-secondary">Elevating menswear and womenswear with timeless design and modern craft.</p>
+          <div class="d-flex gap-3 mt-2">
+            <a href="#"><i class="fa-brands fa-instagram fs-5"></i></a>
+            <a href="#"><i class="fa-brands fa-facebook fs-5"></i></a>
+            <a href="#"><i class="fa-brands fa-x-twitter fs-5"></i></a>
+            <a href="#"><i class="fa-brands fa-pinterest fs-5"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-md-2">
+          <h6 class="text-uppercase small mb-3">Shop</h6>
+          <ul class="list-unstyled small">
+            <li><a href="#featured">New Arrivals</a></li>
+            <li><a href="#collections">Men</a></li>
+            <li><a href="#collections">Women</a></li>
+            <li><a href="#tailoring">Bespoke</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-2">
+          <h6 class="text-uppercase small mb-3">Company</h6>
+          <ul class="list-unstyled small">
+            <li><a href="#">About</a></li>
+            <li><a href="#">Sustainability</a></li>
+            <li><a href="#">Stores</a></li>
+            <li><a href="#">Careers</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <h6 class="text-uppercase small mb-3">We’re here to help</h6>
+          <ul class="list-unstyled small">
+            <li><a href="#">Shipping & Returns</a></li>
+            <li><a href="#">Size Guide</a></li>
+            <li><a href="#">FAQs</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <hr class="border-secondary-subtle my-4">
+      <div class="d-flex flex-column flex-md-row justify-content-between small">
+        <div>© <span id="y"></span> Tailored Together. All rights reserved.</div>
+        <div class="text-secondary">Privacy • Terms • Cookies</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // current year in footer
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
